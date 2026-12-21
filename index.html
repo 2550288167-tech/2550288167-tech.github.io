@@ -762,7 +762,51 @@ body main.bio13{padding-top:calc(104px + env(safe-area-inset-top))}
  aside.open #nav22>.col:first-child>button{line-height:44px;font-size:19px}
  aside.open #nav22 #subs button{line-height:39px}
 }
-</style><aside><button id="brand"><b>LZT</b><span>Li Zhongtao</span></button><button id="menu" aria-expanded="false" aria-controls="nav22">Menu</button>
+@media(max-width:900px){
+ main :is(.land,.wedding,.sequence18){
+ display:grid; grid-template-columns:repeat(20,minmax(0,1fr));align-items:start;
+ row-gap:clamp(42px,13vw,86px);margin-bottom:var(--space)}
+ main :is(.land,.wedding,.sequence18) button.photo[data-id]{
+ grid-column:1/-1;width:100%;min-width:0;margin:0}
+ main .land button.photo[data-id="3"]{grid-column:1/10;margin-top:24%}
+ main .land button.photo[data-id="1"]{grid-column:11/-1}
+ main .land button.photo[data-id="2"]{grid-column:6/19}
+ main .land button.photo[data-id="4"]{grid-column:1/17}
+ main .wedding .pair{display:contents!important}
+ main .wedding .pair button.photo[data-id="12"]{grid-column:4/-1}
+ main .wedding .pair button.photo[data-id="7"]{grid-column:1/8}
+ main .wedding .pair button.photo[data-id="8"]{grid-column:9/-1;margin-top:28%}
+ main .wedding .pair button.photo[data-id="9"]{grid-column:9/20}
+ main .wedding .pair button.photo[data-id="10"]{grid-column:1/17}
+ main .sequence18.shore18 button.photo[data-id="29"]{grid-column:5/-1}
+ main .sequence18.shore18 button.photo[data-id="30"]{grid-column:1/19}
+ main .sequence18.shore18 button.photo[data-id="31"]{grid-column:1/13;margin-top:20%}
+ main .sequence18.shore18 button.photo[data-id="32"]{grid-column:14/-1}
+ main .sequence18.fragments18 button.photo[data-id="35"]{grid-column:1/14}
+ main .sequence18.fragments18 button.photo[data-id="36"]{grid-column:5/-1}
+ main .congBody .duo:not(.beans),main .congBody .stPair{
+ display:grid;grid-template-columns:minmax(0,10fr) minmax(0,9fr);gap:4vw;
+ align-items:start;margin:7vw 0 0}
+ main .congBody .duo [data-id="15"],main .congBody .stPair [data-id="23"]{margin-top:27%}
+ main .congBody .duo [data-id="19"]{margin-top:24%}
+ main .congBody .duo.beans{grid-template-columns:minmax(0,12fr) minmax(0,7fr);gap:4vw;align-items:center}
+ main .congBody .stPair{margin-bottom:10vw}
+ main .congBody .studio11>[data-id="24"]{width:90%;margin-left:auto}
+}
+
+#brand>svg{fill:currentColor;stroke:none;display:block;width:166px;height:auto;overflow:visible;position:relative;top:2px}
+@media(max-width:760px){#brand>svg{width:141px;top:1px}}</style><aside><button id="brand"><svg viewBox="236 290 746 162" role="img" aria-label="Li Zhongtao" fill="currentColor" fill-rule="evenodd">
+<path d="M237 302H280V304Q267 304 267 318V393Q267 404 278 404H295Q311 404 325 376H327L321 407H237V405Q251 405 251 393V318Q251 304 237 304Z
+M329 406V404Q341 404 341 393V360Q341 353 331 349V348L355 336V393Q355 404 366 404V406Z M338 316a9 9 0 1 0 18 0a9 9 0 1 0 -18 0
+M403 330L408 299L413 302H487V304L419 404H454Q477 404 487 376H489L483 407H397V405L465 305H438Q416 305 405 330Z
+M490 407V405Q501 405 501 394V315Q501 307 491 303V302L515 291V350C540 325 563 337 563 360V394Q563 405 574 405V407H538V405Q549 405 549 394V362C549 341 532 340 515 353V394Q515 405 526 405V407Z"/>
+<path id="ztO" d="M610 337C657 337 657 408 609 408C562 408 562 337 610 337ZM605 340C577 342 587 408 614 405C641 402 632 337 605 340Z"/>
+<use href="#ztO" x="334"/>
+<path d="M648 407V405Q659 405 659 394V360Q659 353 649 349V348L673 336V350C696 326 721 335 721 360V394Q721 405 732 405V407H696V405Q707 405 707 394V362C707 341 690 340 673 353V394Q673 405 684 405V407Z
+M768 339H791V346H778C794 371 770 394 741 385Q726 399 747 399H767C809 399 793 450 750 450C716 450 711 424 740 410Q716 404 739 384C712 371 727 328 768 339ZM752 340C732 341 738 386 757 383C776 381 770 338 752 340ZM744 411C725 429 742 452 767 443C785 437 793 411 764 411Z
+M792 344L818 319V339H839L837 345H818V388Q818 410 841 394L842 396C828 414 804 413 804 390V345H792Z
+M881 397C856 421 829 400 854 382Q861 377 881 369V354C881 332 855 338 860 352C865 365 845 367 846 355C847 336 895 326 895 354V392Q895 406 906 397L907 399Q888 419 881 397ZM881 372C845 385 865 411 881 394Z"/>
+</svg></button><button id="menu" aria-expanded="false" aria-controls="nav22">Menu</button>
 <nav id="nav22"><div class="col"><button id="home">Home</button><button id="personal" aria-controls="subs">Personal</button><button id="commercial" aria-controls="subs">Commercial</button><button id="info">Info</button></div>
 <div id="subs" class="col hide"><button data-group="personal">乌蒙草原</button><button data-group="personal">婚礼纪实</button><button data-group="commercial">琮咖啡</button></div></nav>
 <div class="col" id="views" hidden><button id="toggleView"><i></i><span></span></button></div><button id="sheet22" aria-label="底片总览"></button></aside>
