@@ -822,7 +822,28 @@ main .tiles15.index28 button:nth-child(3){width:79%;justify-self:start}
 main .tiles15.index28 button:nth-child(4){width:100%}
 main .tiles15.index28 .legend small{font-size:11px}
 }
-</style><style>@media(min-width:901px){main .tiles15.index28 button:only-child{width:min(100%,50vh);justify-self:start}}</style><aside><button id="brand"><svg viewBox="236 290 746 162" role="img" aria-label="Li Zhongtao" fill="currentColor" fill-rule="evenodd">
+</style><style>@media(min-width:901px){main .tiles15.index28 button:only-child{width:min(100%,50vh);justify-self:start}}/* Flowers: let the page show through the print margins. */
+img[data-media="38"],dialog img[src*="flowers29-2-"],dialog img[src*="flowers29-2.jpg"]{
+  --print-area: linear-gradient(#000 0 0) 100.000000% 50.000000% / 80.000000% 90.000000% no-repeat,
+    linear-gradient(#000 0 0) 0.000000% 26.760563% / 43.888889% 40.833333% no-repeat;
+  -webkit-mask:var(--print-area);mask:var(--print-area)
+}
+img[data-media="39"],dialog img[src*="flowers29-3-"],dialog img[src*="flowers29-3.jpg"]{
+  --print-area: linear-gradient(#000 0 0) 0.000000% 50.000000% / 100.000000% 67.500000% no-repeat;
+  -webkit-mask:var(--print-area);mask:var(--print-area)
+}
+img[data-media="40"],dialog img[src*="flowers29-4-"],dialog img[src*="flowers29-4.jpg"]{
+  --print-area: linear-gradient(#000 0 0) 0.000000% 17.391304% / 43.055556% 61.666667% no-repeat,
+    linear-gradient(#000 0 0) 100.000000% 68.000000% / 54.722222% 79.166667% no-repeat;
+  -webkit-mask:var(--print-area);mask:var(--print-area)
+}
+img[data-media="41"],dialog img[src*="flowers29-5-"],dialog img[src*="flowers29-5.jpg"]{
+  --print-area: linear-gradient(#000 0 0) 100.000000% 0.000000% / 74.444444% 73.333333% no-repeat,
+    linear-gradient(#000 0 0) 0.000000% 100.000000% / 50.000000% 45.208333% no-repeat;
+  -webkit-mask:var(--print-area);mask:var(--print-area)
+}
+.flowers27 .photo[data-enter] img{opacity:1;transform:none} .gallery12 [data-album="6"] .frame12{background:#f5f5f3}.gallery12 [data-album="6"] .frame12:has(.hover22.loaded):is(:hover,:focus-within)>img:first-child{opacity:0}
+</style><aside><button id="brand"><svg viewBox="236 290 746 162" role="img" aria-label="Li Zhongtao" fill="currentColor" fill-rule="evenodd">
 <path d="M237 302H280V304Q267 304 267 318V393Q267 404 278 404H295Q311 404 325 376H327L321 407H237V405Q251 405 251 393V318Q251 304 237 304Z
 M329 406V404Q341 404 341 393V360Q341 353 331 349V348L355 336V393Q355 404 366 404V406Z M338 316a9 9 0 1 0 18 0a9 9 0 1 0 -18 0
 M403 330L408 299L413 302H487V304L419 404H454Q477 404 487 376H489L483 407H397V405L465 305H438Q416 305 405 330Z
@@ -855,7 +876,7 @@ const sheet=$('#sheet22'),lastPhoto=new Map()
 function imageTag(id,alt='',role='work'){
  const m=media22[id], grid=role==='work'&&view==='grid',cover=role==='home'
  const first=cover?id===0||(!compact.matches&&id===21):role==='work'&&data[album][0]===id||role==='info'||role==='tile'&&(view==='portraits'||view==='commercial')
- const pool=grid?m.list.slice(0,1):m.list
+ const pool=id>=37&&id<=42?(grid?[m.list[1]]:role==='work'?[[m.full,m.w]]:m.list.slice(1)):grid?m.list.slice(0,1):m.list
  const slots=cover?'(max-width:600px) 90vw, '+({0:56,21:23,6:61,28:41,13:33,34:55}[id]||40)+'vw':role==='tile'?'(max-width:620px) 90vw, 34vw':role==='info'?'(max-width:620px) 80vw, 36vw':'(max-width:900px) 90vw, (max-width:1720px) 67vw, 1180px'
  const set=pool.length>1?' sizes="'+slots+'" srcset="'+pool.map(([url,w])=>url+' '+w+'w').join(',')+'"':''
  return '<img data-media="'+id+'" width="'+m.w+'" height="'+m.h+'" decoding="async" loading="'+(first?'eager':'lazy')+'" fetchpriority="'+(first?'high':'auto')+'" alt="'+alt+'"'+set+' src="'+pool[Math.min(1,pool.length-1)][0]+'">'
@@ -899,7 +920,7 @@ function hoverCover(b,id){
  if(compact.matches||!fine.matches||frame.children.length>1||navigator.connection?.saveData)return
  const img=new Image(),m=media22[id]
  img.className='hover22';img.alt='';img.width=m.w;img.height=m.h;img.dataset.media=id
- img.decoding='async';img.fetchPriority='low';frame.append(img);img.src=m.list[Math.min(1,m.list.length-1)][0]
+ img.decoding='async';img.fetchPriority='low';frame.append(img);img.src=id===39?m.list[2][0]:m.list[Math.min(1,m.list.length-1)][0]
  }
  b.addEventListener('pointerenter',load);b.addEventListener('focus',load)
 }
