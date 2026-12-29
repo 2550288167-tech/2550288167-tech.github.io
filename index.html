@@ -842,7 +842,13 @@ img[data-media="41"],dialog img[src*="flowers29-5-"],dialog img[src*="flowers29-
     linear-gradient(#000 0 0) 0.000000% 100.000000% / 50.000000% 45.208333% no-repeat;
   -webkit-mask:var(--print-area);mask:var(--print-area)
 }
-.flowers27 .photo[data-enter] img{opacity:1;transform:none} .gallery12 [data-album="6"] .frame12{background:#f5f5f3}.gallery12 [data-album="6"] .frame12:has(.hover22.loaded):is(:hover,:focus-within)>img:first-child{opacity:0}
+.flowers27 .photo[data-enter] img{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ section.flowers27:not(.grid) .photo img{transition:transform .62s cubic-bezier(.2,.68,.25,1)}
+ .flowers27 .photo[data-enter="below"] img{transform:translateY(clamp(24px,4.5svh,46px))}
+ .flowers27 .photo[data-enter="above"] img{transform:translateY(clamp(-38px,-3.8svh,-20px))}
+}
+ .gallery12 [data-album="6"] .frame12{background:#f5f5f3}.gallery12 [data-album="6"] .frame12:has(.hover22.loaded):is(:hover,:focus-within)>img:first-child{opacity:0}
 </style><aside><button id="brand"><svg viewBox="236 290 746 162" role="img" aria-label="Li Zhongtao" fill="currentColor" fill-rule="evenodd">
 <path d="M237 302H280V304Q267 304 267 318V393Q267 404 278 404H295Q311 404 325 376H327L321 407H237V405Q251 405 251 393V318Q251 304 237 304Z
 M329 406V404Q341 404 341 393V360Q341 353 331 349V348L355 336V393Q355 404 366 404V406Z M338 316a9 9 0 1 0 18 0a9 9 0 1 0 -18 0
