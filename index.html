@@ -849,6 +849,56 @@ img[data-media="41"],dialog img[src*="flowers29-5-"],dialog img[src*="flowers29-
  .flowers27 .photo[data-enter="above"] img{transform:translateY(clamp(-38px,-3.8svh,-20px))}
 }
  .gallery12 [data-album="6"] .frame12{background:#f5f5f3}.gallery12 [data-album="6"] .frame12:has(.hover22.loaded):is(:hover,:focus-within)>img:first-child{opacity:0}
+
+
+
+
+main .tiles15.index28 img{aspect-ratio:auto;object-fit:contain;height:auto}
+main .tiles15.index28 button{align-self:start}
+main .tiles15.index28 .legend{letter-spacing:.005em}
+main .tiles15.index28 .legend small{font-size:15px}
+main .grid.flowerGrid[data-series="second-skin"] .photo img{aspect-ratio:auto}
+main .sequence18.flowers27[data-series="second-skin"]{display:flex;flex-direction:column;align-items:center;gap:clamp(50px,11svh,136px)}
+main .sequence18.flowers27[data-series="second-skin"] button.photo[data-id]{width:min(100%,116svh,1160px);margin:0}
+main .sequence18.flowers27[data-series="second-skin"] button.photo[data-id="48"]{width:min(89%,95svh,1000px)}
+main .sequence18.flowers27[data-series="second-skin"] button.photo[data-id="49"]{width:min(68%,65svh,740px)}
+main .sequence18.flowers27[data-series="second-skin"] button.photo[data-id="50"]{width:min(96%,104svh,1100px)}
+@media(min-width:701px){
+ main .tiles15.index28{grid-template-columns:1.2fr 1fr;gap:clamp(52px,9vh,96px) 7%}
+ main .tiles15.index28 button:nth-child(2){grid-area:1/2/3/3;width:95%;margin-top:clamp(55px,13vw,224px)}
+ main .tiles15.index28 button:nth-child(3){grid-area:2/1;width:66%;justify-self:start}
+}
+@media(min-width:901px){
+main.gallery12>[data-album="8"]{grid-column:2/12}
+
+main.gallery12>[data-album="6"]{grid-column:8/13;margin-top:15vh}
+}
+@media(max-width:900px){
+main.gallery12>[data-album="8"]{grid-column:1/-1}
+
+main.gallery12>[data-album="6"]{grid-column:4/13}
+}
+@media(max-width:700px){
+main .tiles15.index28 button:nth-child(2){width:83%}
+main .tiles15.index28 button:nth-child(3){width:78%}
+}
+
+
+
+
+
+
+
+@media(max-width:700px){
+
+
+
+}
+@media(min-width:901px){
+
+
+}
+
 </style><aside><button id="brand"><svg viewBox="236 290 746 162" role="img" aria-label="Li Zhongtao" fill="currentColor" fill-rule="evenodd">
 <path d="M237 302H280V304Q267 304 267 318V393Q267 404 278 404H295Q311 404 325 376H327L321 407H237V405Q251 405 251 393V318Q251 304 237 304Z
 M329 406V404Q341 404 341 393V360Q341 353 331 349V348L355 336V393Q355 404 366 404V406Z M338 316a9 9 0 1 0 18 0a9 9 0 1 0 -18 0
@@ -1010,7 +1060,7 @@ function outgoing(el){
  animate(copy,[{opacity:1},{opacity:0}],230).then(()=>copy.remove())
 }
 const arrow='<svg viewBox="0 0 24 24"><path d="M2 12H21M14 5L21 12L14 19"/></svg>'
-let album=0,view='home',idx=0,scrolls=[0,0,0,0,0,0,0],busy=false
+let album=0,view='home',idx=0,scrolls=Array(9).fill(0),busy=false
 const ease='cubic-bezier(.22,.68,.2,1)',duration=n=>matchMedia('(prefers-reduced-motion:reduce)').matches?1:n
 function animate(el,frames,n){return el.animate(frames,{duration:duration(n),easing:ease}).finished.catch(()=>{})}
 function morph(el,a,b,n,reverse=false){
@@ -1117,7 +1167,7 @@ function gallery12(){
  const id=data[a][0],[w,h]=sizes[id]
  return `<button class="entry12" data-alt="${alt}" data-album="${a}" data-kind="${!business18(a)?'personal':'commercial'}" data-id="${id}"><span class="frame12">${imageTag(id,'','home')}</span><span class="label12">${title}<small>${label}</small></span></button>`
  }
- main.innerHTML=card(0,5,'乌蒙草原','Personal')+card(3,26,'咖啡静物','Still Life')+card(1,12,'婚礼纪实','Personal')+card(4,31,'岸边','Personal')+card(2,16,'琮咖啡','Editorial')+card(6,39,'花与白裙','Portraits')+card(5,35,'散片','Personal')
+ main.innerHTML=card(0,5,'乌蒙草原','Personal')+card(3,26,'咖啡静物','Still Life')+card(1,12,'婚礼纪实','Personal')+card(4,31,'岸边','Personal')+card(2,16,'琮咖啡','Editorial')+card(8,49,'Second Skin','Portraits')+card(6,39,'In Bloom','Portraits')+card(5,35,'散片','Personal')
  main.querySelectorAll('.entry12').forEach((el,i)=>{
  hoverCover(el,+el.dataset.alt); el.onclick=()=>render('show',Number(el.dataset.album))
  if(i>=2)arrival12.observe(el)
@@ -1165,21 +1215,30 @@ const author13 = {
 
 const flora=[37,38,39,40,41,42]
 data[6]=flora
-titles[6]='花与白裙'
+titles[6]='In Bloom'
 flora.forEach((id,i)=>{
  const file='flowers29-'+(i+1)
  sizes[id]=[2160,2880]
  media22[id]={w:2160,h:2880,list:[480,960,1536].map(w=>[file+'-'+w+'.jpg',w]),full:file+'.jpg'}
  alts[id]=['虚焦粉花后的白裙肖像','花丛前的侧脸与坐姿','两朵粉花之间的近景','发间的花与叉腰站姿','手持花束与唇边花朵','绿背景上的全身坐姿'][i]
 })
-const portraits28=[{"id":6,"title":"花与白裙","label":"Flowers and a White Dress","cover":37}];
+const portraits28=[{"id":8,"title":"Second Skin","cover":47,"label":""},{"id":6,"title":"In Bloom","cover":37,"label":""}];
+for(const p of [{"file":"second-skin","id":8,"title":"Second Skin","cover":47,"dims":[[1578,1052],[2400,2048],[2160,2700],[2460,1960]],"desc":["黑色皮手套贴近额角的肖像","两套造型中相互呼应的抬手姿态","皮手套抵在唇边的半身肖像","腰带细节、侧身全景与回眸"]}]){
+ titles[p.id]=p.title
+ data[p.id]=p.dims.map(([w,h],i)=>{
+  const id=p.cover+i,full=p.file+'-'+(i+1)+'.jpg'
+  sizes[id]=[w,h]; alts[id]=p.desc[i]
+  media22[id]={w,h,full,list:[[full,w]]}
+  return id
+ })
+}
 const catalog15=[
  
  {id:0,group:'personal',title:'乌蒙草原',date:'2026 / 09',cover:0},
  {id:1,group:'personal',title:'婚礼纪实',date:'2026 / 10',cover:6},
  {id:4,group:'personal',title:'岸边',label:'By the Water',cover:28},
  {id:5,group:'personal',title:'散片',label:'Fragments',cover:34},
- {id:2,group:'commercial',title:'Cong Coffee Roasters',cover:13},{id:6,group:'commercial',title:'Portraits',cover:37}
+ {id:2,group:'commercial',title:'Cong Coffee Roasters',cover:13},{id:6,group:'commercial',title:'Portraits',cover:47}
 ]
 const groups15={personal:'Personal',commercial:'Commercial',portraits:'Portraits'}
 const inGroup=g=>catalog15.filter(p=>p.group===g)
@@ -1259,7 +1318,7 @@ function info13(){
  }
 }
 
-const series17=['wumeng','wedding','photography','studio','waterside','fragments','flowers']
+const series17=['wumeng','wedding','photography','studio','waterside','fragments','flowers',null,'second-skin']
 const paths17=['personal','commercial','info','home','portraits']
 function path17(v,a){
  if(v==='home')return ''
@@ -1323,8 +1382,8 @@ async function render(v,a=album,restore=false,fromURL=false,y=0){
  if(index){archive15(v)}else if(v==='info'){info13()}else if(v==='home'){
  gallery12()
  }else if(a>=6){const p=portraits28.find(x=>x.id===a)
- main.innerHTML='<header><button class="back28">← Portraits</button>'+p.title+'<small>'+p.label+'</small></header><section class="'+(v==='grid'?'grid flowerGrid':'sequence18 flowers27')+'">'+ids.map(photo).join('')+'</section>'
- main.querySelector('.back28').onclick=()=>render('portraits');projectEnd(main)
+ main.innerHTML='<header><button class="back28">← Portraits</button>'+p.title+'</header><section class="'+(v==='grid'?'grid flowerGrid':'sequence18 flowers27')+'">'+ids.map(photo).join('')+'</section>'
+ main.querySelector('section').dataset.series=series17[a];main.querySelector('.back28').onclick=()=>render('portraits');projectEnd(main)
  }else if(a===4||a===5){
  const layout=v==='grid'?'grid':'sequence18 '+(a===4?'shore18':'fragments18')
  main.innerHTML='<header>'+titles[a]+'<small>'+(a===4?'By the Water':'Fragments')+'</small></header><section class="'+layout+'">'+ids.map(photo).join('')+'</section>'
@@ -1465,7 +1524,7 @@ function routePic(i,push){
  }catch{pushed=false}
 }
 function load17(){
- const [key,mode,num]=location.hash.slice(1).split('/')
+ const [key,mode,num]=location.hash.slice(1).replace(/^in-blue(?:\/.*)?$/, 'portraits').split('/')
  const id=series17.indexOf(key)
  const v=key==='films'?'films':id>=0?(mode==='grid'?'grid':'show'):key==='about'?'info':paths17.includes(key)?key:'home'
  if(v==='films')selected10=Math.max(0,order10.indexOf(mode))
